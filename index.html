@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demon Slayer: Selección Final</title>
+    <link href="https://fonts.googleapis.com/css2?family=Shojumaru&family=Cinzel+Decorative:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="animated-bg"></div>
+    <div class="fog-layer"></div>
+
+    <div id="start-screen" class="game-container">
+        <h1 class="ds-title">DEMON SLAYER</h1>
+        <h2 class="ds-subtitle">Prueba de Selección Final</h2>
+        <p class="instructions">Sobrevive a 5 rondas identificando a los personajes. Un error y un demonio acabará contigo.</p>
+        <div class="menu-buttons">
+            <button class="btn-main pulse" onclick="startGame()">INICIAR RITUAL</button>
+            <button class="btn-secondary" onclick="window.location.reload()">SALIR</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="game-container hidden">
+        <div class="round-header">
+            <span class="round-tag">RONDA <span id="current-round">1</span>/3</span>
+        </div>
+        <div class="clue-box">
+            <p id="clue-text">Invocando pergaminos antiguos...</p>
+        </div>
+        <div id="options-container" class="options-grid"></div>
+    </div>
+
+    <div id="game-over-screen" class="game-container hidden">
+        <h1 class="lose-title">¡TE MATÓ UN DEMONIO!</h1>
+        <p class="lose-text">Tu entrenamiento no fue suficiente. Has perecido en la Selección Final.</p>
+        <div class="menu-buttons">
+            <button class="btn-main" onclick="startGame()">REINTENTAR</button>
+            <button class="btn-secondary" onclick="goToHome()">VOLVER AL INICIO</button>
+        </div>
+    </div>
+
+    <div id="victory-screen" class="game-container hidden">
+        <h1 class="win-title">¡LOGRADO!</h1>
+        <h2 class="ds-subtitle">Has sobrevivido a la Selección</h2>
+        <p class="instructions" style="color: #2ecc71;">Felicidades, cazador. Has demostrado ser digno de ser un Pilar.</p>
+        <button class="btn-main" onclick="goToHome()">VOLVER AL INICIO</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

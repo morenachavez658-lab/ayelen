@@ -1,0 +1,67 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #050508; color: #fff;
+    height: 100vh; display: flex; justify-content: center; align-items: center;
+    overflow: hidden;
+}
+
+.animated-bg {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2;
+    background: url('https://www.xtrafondos.com/wallpaper/3840x2160/11702-demon-slayer-corps-de-kimetsu-no-yaiba.html') no-repeat center center;
+    background-size: cover; animation: zoomBg 20s infinite alternate ease-in-out;
+}
+
+.fog-layer {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+    background: radial-gradient(circle, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.9) 100%);
+}
+
+@keyframes zoomBg { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+.game-container {
+    background: rgba(15, 15, 25, 0.95); border: 2px solid #ff3e3e;
+    padding: 40px; border-radius: 20px; backdrop-filter: blur(10px);
+    text-align: center; max-width: 650px; width: 90%;
+    box-shadow: 0 0 40px rgba(255, 62, 62, 0.3);
+}
+
+.hidden { display: none !important; }
+
+.ds-title { font-family: 'Shojumaru', cursive; font-size: 3.5rem; color: #ff3e3e; text-shadow: 0 0 15px rgba(255, 62, 62, 0.5); }
+.ds-subtitle { font-family: 'Cinzel Decorative', serif; color: #dfb2f4; margin-bottom: 20px; }
+
+.clue-box {
+    background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 10px;
+    border-left: 5px solid #ff3e3e; margin: 25px 0; text-align: left;
+    font-size: 1.1rem; line-height: 1.6;
+}
+
+.options-grid { display: flex; flex-direction: column; gap: 12px; }
+
+.btn-option {
+    background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255,255,255,0.2);
+    color: white; padding: 15px; border-radius: 8px; cursor: pointer;
+    transition: 0.3s; font-size: 1rem;
+}
+
+.btn-option:hover { background: #ff3e3e; transform: scale(1.02); }
+
+.menu-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
+
+.btn-main {
+    font-family: 'Cinzel Decorative', serif; padding: 15px 30px;
+    background: #ff3e3e; color: white; border: none; border-radius: 50px;
+    cursor: pointer; box-shadow: 0 0 20px rgba(255,62,62,0.4);
+}
+
+.btn-secondary {
+    font-family: 'Cinzel Decorative', serif; padding: 15px 30px;
+    background: transparent; color: white; border: 1px solid white;
+    border-radius: 50px; cursor: pointer;
+}
+
+.win-title { font-family: 'Shojumaru'; color: #2ecc71; font-size: 3rem; }
+.lose-title { font-family: 'Shojumaru'; color: #e74c3c; font-size: 2.5rem; }
+.pulse { animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
