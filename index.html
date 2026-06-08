@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Demon Slayer: Selección Final</title>
-    <link href="https://fonts.googleapis.com/css2?family=Shojumaru&family=Cinzel+Decorative:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Jujutsu Kaisen: Examen de Hechicería</title>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Cinzel:wght=700&family=Poppins:wght=300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,39 +12,58 @@
     <div class="animated-bg"></div>
     <div class="fog-layer"></div>
 
+    <!-- PANTALLA DE INICIO -->
     <div id="start-screen" class="game-container">
-        <h1 class="ds-title">DEMON SLAYER</h1>
-        <h2 class="ds-subtitle">Prueba de Selección Final</h2>
-        <p class="instructions">Sobrevive a 5 rondas identificando a los personajes. Un error y un demonio acabará contigo.</p>
+        <!-- Quitamos la animación de movimiento, ahora es un diseño neón estático fijo -->
+        <h1 class="jjk-title">JUJUTSU KAISEN</h1>
+        <h2 class="jjk-subtitle">Evaluación de Grado Hechicero</h2>
+        <p class="instructions">Sobrevive a 5 rondas exorcizando las pistas correctas. Un solo fallo y tu energía maldita será devorada.</p>
         <div class="menu-buttons">
-            <button class="btn-main pulse" onclick="startGame()">INICIAR RITUAL</button>
-            <button class="btn-secondary" onclick="window.location.reload()">SALIR</button>
+            <button class="btn-main pulse" onclick="startGame()">INICIAR EVALUACIÓN</button>
+            <button class="btn-secondary" onclick="window.location.reload()">REPLEGARSE</button>
         </div>
     </div>
 
+    <!-- PANTALLA DE JUEGO -->
     <div id="game-screen" class="game-container hidden">
         <div class="round-header">
-            <span class="round-tag">RONDA <span id="current-round">1</span>/3</span>
+            <span class="round-tag">RITUAL <span id="current-round">1</span>/5</span>
         </div>
-        <div class="clue-box">
-            <p id="clue-text">Invocando pergaminos antiguos...</p>
+        
+        <!-- Bloque de preguntas -->
+        <div id="quiz-content">
+            <div class="clue-box">
+                <p id="clue-text">Desplegando Dominio Innato...</p>
+            </div>
+            <div id="options-container" class="options-grid"></div>
         </div>
-        <div id="options-container" class="options-grid"></div>
+
+        <!-- Bloque de acierto (Foto configurable localmente por vos) -->
+        <div id="feedback-container" class="feedback-box hidden">
+            <h3 class="success-text">¡EVALUACIÓN COMPLETADA CON ÉXITO!</h3>
+            <p id="feedback-name" class="character-revealed-name"></p>
+            <div class="image-wrapper">
+                <img id="character-img" src="" alt="Personaje">
+            </div>
+            <button id="btn-next" class="btn-main pulse" onclick="nextRound()">SIGUIENTE RITUAL</button>
+        </div>
     </div>
 
+    <!-- PANTALLA GAME OVER -->
     <div id="game-over-screen" class="game-container hidden">
-        <h1 class="lose-title">¡TE MATÓ UN DEMONIO!</h1>
-        <p class="lose-text">Tu entrenamiento no fue suficiente. Has perecido en la Selección Final.</p>
+        <h1 class="lose-title">¡EVALUACIÓN REPROBADA!</h1>
+        <p class="lose-text">Tu expansión de dominio falló. Has sido clasificado como una baja más del mundo de la hechicería.</p>
         <div class="menu-buttons">
-            <button class="btn-main" onclick="startGame()">REINTENTAR</button>
+            <button class="btn-main" onclick="startGame()">REINTENTAR RITUAL</button>
             <button class="btn-secondary" onclick="goToHome()">VOLVER AL INICIO</button>
         </div>
     </div>
 
+    <!-- PANTALLA DE VICTORIA -->
     <div id="victory-screen" class="game-container hidden">
-        <h1 class="win-title">¡LOGRADO!</h1>
-        <h2 class="ds-subtitle">Has sobrevivido a la Selección</h2>
-        <p class="instructions" style="color: #2ecc71;">Felicidades, cazador. Has demostrado ser digno de ser un Pilar.</p>
+        <h1 class="win-title">¡GRADO ESPECIAL!</h1>
+        <h2 class="jjk-subtitle">Dominio Absoluto Completado</h2>
+        <p class="instructions" style="color: #00ffcc;">Felicidades, hechicero. Has demostrado estar a la altura de los más grandes de la academia de Tokio.</p>
         <button class="btn-main" onclick="goToHome()">VOLVER AL INICIO</button>
     </div>
 

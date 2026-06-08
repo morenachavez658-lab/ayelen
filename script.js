@@ -2,33 +2,32 @@ let currentRound = 1;
 let correctChar = null;
 let usedIndexes = [];
 
-// Base de datos expandida a 20 personajes con datos no obvios
+// Base de datos de alta dificultad. Cambiá el valor de "img" por el nombre de tus archivos locales
 const characters = [
-    { name: "Tanjiro Kamado", clue: "Posee una frente inusualmente dura y un sentido del olfato que le permite detectar emociones. Su meta es revertir una transformación biológica en su única familia sobreviviente." },
-    { name: "Giyu Tomioka", clue: "Viste un haori con dos patrones distintos, uno de los cuales pertenecía a su hermana y el otro a un amigo fallecido en la Selección Final. Se cree indigno de su posición actual." },
-    { name: "Nezuko Kamado", clue: "A pesar de su naturaleza actual, se niega a consumir carne humana. Visualiza a todos los humanos como si fueran los miembros de su familia perdida para protegerlos." },
-    { name: "Zenitsu Agatsuma", clue: "Su cabello cambió de color tras ser alcanzado por un rayo. Posee un oído absoluto, siendo capaz de escuchar el sonido de los latidos del corazón y los pensamientos de los demás." },
-    { name: "Muzan Kibutsuji", clue: "Un ser obsesionado con la perfección biológica que ha vivido más de mil años. Teme profundamente a cualquier individuo que porte pendientes de cartas Hanafuda." },
-    { name: "Shinobu Kocho", clue: "Debido a su falta de fuerza física para cortar cabezas, utiliza el ingenio químico para eliminar a sus enemigos. Siempre mantiene un tono de voz tranquilo que oculta un odio profundo." },
-    { name: "Inosuke Hashibira", clue: "Posee una flexibilidad corporal inhumana que le permite mover sus órganos internos de lugar. Ignora las normas sociales y tiene dificultades para recordar nombres correctamente." },
-    { name: "Kyojuro Rengoku", clue: "Un hombre de principios inquebrantables que nunca baja la mirada. Su madre le enseñó que aquellos que nacen fuertes tienen el deber de proteger a los débiles." },
-    { name: "Akaza", clue: "Un artista marcial que busca el 'Reino Supremo'. Se niega rotundamente a herir o consumir mujeres, manteniendo un código de honor incluso tras perder su humanidad." },
-    { name: "Tengen Uzui", clue: "Un antiguo ejecutor que abandonó las sombras para buscar una vida brillante. Utiliza explosivos en combate y considera que su propia vida vale menos que la de sus tres compañeras." },
-    { name: "Mitsuri Kanroji", clue: "Su color de cabello es el resultado de haber comido demasiados mochis de cereza. Busca un compañero que sea capaz de aceptarla tal como es, incluyendo su fuerza descomunal." },
-    { name: "Kokushibo", clue: "Posee seis ojos para observar el mundo con una precisión aterradora. Fue impulsado por la envidia hacia su hermano menor, quien era un prodigio natural que él nunca pudo igualar." },
-    { name: "Sanemi Shinazugawa", clue: "Su cuerpo está cubierto de cicatrices y posee una sangre especial 'marechi' que marea a los demonios. Trata con extrema dureza a su hermano para mantenerlo alejado del peligro." },
-    { name: "Douma", clue: "Un ser incapaz de sentir emociones humanas reales desde su nacimiento. Lidera un culto religioso y cree que devorar a sus seguidoras es una forma de 'salvación' para que vivan dentro de él." },
-    { name: "Obanai Iguro", clue: "Tiene heterocromía (ojos de diferente color) y lleva la boca vendada para ocultar una deformidad del pasado. Posee un fuerte sentido del deber y una devoción secreta hacia la Pilar del Amor." },
-    { name: "Muichiro Tokito", clue: "Un joven prodigio que suele estar distraído y mirando las nubes debido a una severa amnesia causada por un trauma infantil. Recupera sus recuerdos en medio de una batalla desesperada." },
-    { name: "Gyomei Himejima", clue: "A pesar de su imponente y gigantesco físico, es una persona sumamente sensible que llora con facilidad por la compasión que siente hacia los demás. Quedó ciego en su juventud." },
-    { name: "Kanao Tsuyuri", clue: "Debido a un trauma de la infancia, le costaba tomar decisiones por sí misma, dependiendo de lanzar una moneda para elegir qué hacer hasta que conoció a Tanjiro." },
-    { name: "Gyutaro", clue: "Vivió una infancia miserable en la pobreza extrema debido a su aspecto físico. Comparte su cuerpo y su vida con su hermosa hermana menor, a quien protege con una furia implacable." },
-    { name: "Tamayo", clue: "Una doctora con siglos de existencia que logró liberarse del control mental del creador de los demonios. Dedica su vida a investigar una cura química junto a su fiel asistente Yushiro." }
+    { name: "Yuji Itadori", img: "itadori.jpg", clue: "Un recipiente anómalo capaz de resistir el veneno más letal de la historia sin perder el control de su propia alma. Su estilo de combate altera el espacio-tiempo mediante un desfase en el impacto de su energía." },
+    { name: "Megumi Fushiguro", img: "megumi.jpg", clue: "Heredero de una técnica ancestral basada en las sombras. Su destino está ligado a un ritual de subyugación suicida que involucra a un general divino incontrolable." },
+    { name: "Nobara Kugisaki", img: "nobara.jpg", clue: "Utiliza herramientas mundanas imbuidas con su esencia para atacar el núcleo espiritual de sus objetivos a larga distancia, manifestando su poder a través de la resonancia y la necrosis." },
+    { name: "Satoru Gojo", img: "gojo.jpg", clue: "Poseedor de una anomalía ocular hereditaria que le permite procesar el procesamiento atómico del espacio. Su sola existencia alteró el equilibrio de poder del mundo entero desde su nacimiento." },
+    { name: "Ryomen Sukuna", img: "sukuna.jpg", clue: "El Rey de las Maldiciones, un filósofo del egoísmo absoluto que corta y desmantela todo a su paso. Su técnica culinaria de combate divide la realidad en trazos invisibles." },
+    { name: "Kento Nanami", img: "nanami.jpg", clue: "Un antiguo oficinista que rige su combate bajo un estricto contrato de horarios. Su técnica fuerza un punto débil matemático dividiendo el cuerpo del rival en una proporción exacta de 7:3." },
+    { name: "Suguru Geto", img: "geto.jpg", clue: "Su doctrina radical buscaba la extinción total de los no-hechiceros para detener la filtración de energía maldita. Su arsenal consistía en ingerir esferas concentradas de lamentos." },
+    { name: "Maki Zenin", img: "maki.jpg", clue: "Rechazada por su propio clan debido a una restricción celestial que eliminó su energía maldita a cambio de otorgarle sentidos sobrehumanos y una dureza física inigualable." },
+    { name: "Toge Inumaki", img: "inumaki.jpg", clue: "Se comunica exclusivamente mediante ingredientes de bolas de arroz para evitar que la autoridad de sus palabras rompa la garganta de sus aliados o destruya la mente de sus enemigos." },
+    { name: "Panda", img: "panda.jpg", clue: "Un cadáver mutado de manera abrupta por el Director Yaga. Posee tres núcleos internos independientes que representan personalidades y estilos de combate completamente distintos." },
+    { name: "Yuta Okkotsu", img: "yuta.jpg", clue: "Un hechicero de grado especial que inicialmente maldijo al alma de su amiga de la infancia. Su capacidad de almacenamiento de energía maldita es teóricamente superior a la del portador del Ilimitado." },
+    { name: "Aoi Todo", img: "todo.jpg", clue: "Un excéntrico estudiante de Kioto con un coeficiente intelectual brillante. Su técnica se activa con un simple aplauso, intercambiendo la posición de dos objetos que contengan energía." },
+    { name: "Mahito", img: "mahito.jpg", clue: "Una maldición nacida del odio y el miedo entre humanos. Su destreza le permite remodelar la forma de las almas con solo tocarlas, cambiando la biología de sus víctimas a voluntad." },
+    { name: "Jogo", img: "jogo.jpg", clue: "Una maldición de grado especial nacida del temor a la tierra y los volcanes. Su arrogancia lo llevó a desafiar al hechicero más fuerte, terminando calcinado por un desplégueme de poder superior." },
+    { name: "Hanami", img: "hanami.jpg", clue: "Manifestación del ecosistema terrestre que busca erradicar a la humanidad para salvar al planeta. Se comunica mediante vibraciones y un lenguaje invertido directo a la mente." },
+    { name: "Toji Fushiguro", img: "toji.jpg", clue: "El 'Asesino de Hechiceros'. Cero energía maldita absoluta, pero capaz de burlar las barreras automáticas más complejas y portar un arsenal oculto dentro de un espíritu simbiótico." },
+    { name: "Choso", img: "choso.jpg", clue: "El mayor de las Pinturas de la Muerte. Su devoción fraternal le permite percibir el estado vital de sus hermanos sin importar la distancia, usando su propia sangre como proyectil sólido." },
+    { name: "Mei Mei", img: "meimei.jpg", clue: "Una cazadora impulsada netamente por transacciones financieras. Lleva consigo un hacha gigante y manipula aves para que realicen votos de sacrificio suicida contra sus objetivos." },
+    { name: "Yuki Tsukumo", img: "yuki.jpg", clue: "Una de las pocas chamanes de grado especial. Su investigación se centra en erradicar la energía maldita en lugar de gestionarla, y su técnica le otorga una masa virtual inimaginable." }
 ];
 
 function startGame() {
     currentRound = 1;
-    usedIndexes = []; // Limpiar historial al empezar nuevo juego
+    usedIndexes = [];
     showScreen('game-screen');
     setupRound();
 }
@@ -36,7 +35,9 @@ function startGame() {
 function setupRound() {
     document.getElementById('current-round').innerText = currentRound;
     
-    // Elegir un personaje aleatorio que NO se haya usado en rondas anteriores
+    document.getElementById('quiz-content').classList.remove('hidden');
+    document.getElementById('feedback-container').classList.add('hidden');
+
     let randomIndex;
     do {
         randomIndex = Math.floor(Math.random() * characters.length);
@@ -47,17 +48,14 @@ function setupRound() {
 
     document.getElementById('clue-text').innerText = correctChar.clue;
 
-    // Generar la lista de 5 opciones en total (la correcta + 4 impostores)
     let options = [correctChar.name];
     while(options.length < 5) {
         let rName = characters[Math.floor(Math.random() * characters.length)].name;
         if(!options.includes(rName)) options.push(rName);
     }
     
-    // Mezclar las opciones al azar para que la correcta no esté siempre en el mismo botón
     options.sort(() => Math.random() - 0.5);
 
-    // Dibujar los botones dinámicamente
     const container = document.getElementById('options-container');
     container.innerHTML = '';
     options.forEach(name => {
@@ -71,14 +69,28 @@ function setupRound() {
 
 function check(selected) {
     if(selected === correctChar.name) {
-        if(currentRound < 5) { // Condición cambiada a 5 rondas
-            currentRound++;
-            setupRound();
-        } else {
-            showScreen('victory-screen');
-        }
+        showFeedback();
     } else {
         showScreen('game-over-screen');
+    }
+}
+
+function showFeedback() {
+    document.getElementById('quiz-content').classList.add('hidden');
+    
+    document.getElementById('feedback-name').innerText = correctChar.name;
+    // Ahora lee directamente la ruta local o URL de imagen que pongas en el array superior
+    document.getElementById('character-img').src = correctChar.img;
+    
+    document.getElementById('feedback-container').classList.remove('hidden');
+}
+
+function nextRound() {
+    if(currentRound < 5) { 
+        currentRound++;
+        setupRound();
+    } else {
+        showScreen('victory-screen');
     }
 }
 
@@ -92,4 +104,4 @@ function goToHome() {
     showScreen('start-screen'); 
 }
 
-window.onload = () => console.log("Sistema cargado y blindado.");
+window.onload = () => console.log("Energía Maldita Estabilizada.");
